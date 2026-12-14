@@ -1,113 +1,273 @@
 # Application Tracker
 
-**Application Tracker** is a modern, native Windows desktop application built with **Flutter** and **Microsoft SQL Server**. It provides a comprehensive solution to manage, track, and organize applications for **Jobs, Internships, Master's (MS) Programs, Scholarships, Fellowships**, and other opportunities.
+[![Flutter Desktop](https://img.shields.io/badge/Flutter-3.x--Desktop-blue.svg?logo=flutter)](https://flutter.dev)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6.svg?logo=windows)](https://microsoft.com)
+[![Database](https://img.shields.io/badge/Database-Microsoft%20SQL%20Server-CC292B.svg?logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**Application Tracker** is a feature-rich, high-performance **Windows Desktop application** built with **Flutter** (Material 3 design system) and backed by **Microsoft SQL Server**.
+
+It is specifically designed for job seekers, students, and professionals to streamline, organize, and track applications for **Jobs, Internships, Master's (MS) / PhD Programs, Scholarships, Fellowships**, and custom career opportunities.
 
 ---
 
-## 🌟 Key Features
+## 📸 Overview & Key Highlights
 
-### 💼 Application Management
-- **Multi-Category Tracking:** Track Jobs, Internships, MS Programs, Scholarships, Fellowships, and custom categories.
-- **Detailed Application Profiles:** Record Organization/University, Role/Program Title, Application Links, Contact/Referrals, Resume Versions used, Submitted Documents, Selected Options (Track/Location/Intake), and Outcome Notes.
-- **Interactive Data Table:** Easily sort, edit, or delete applications with direct external link opening (`url_launcher`).
-- **Real-Time Summary Metrics:** Visual summary cards displaying:
-  - Total Applications
-  - Applied Count
-  - Pending Applications
-  - Due in 7 Days
-  - Deadline Passed
-  - Offers / Accepted
+Application Tracker eliminates chaotic spreadsheets and lost application links by centralizing your entire application lifecycle into a responsive desktop dashboard.
 
-### ⏰ Deadlines & Checklist Action Steps
-- **Categorized Timeline Views:** Grouped into *Still to Apply*, *Deadline Passed (Not Applied)*, and *Already Applied*.
-- **Color-Coded Urgency Badges:** Visual urgency alerts for Overdue (*X days ago*), Due Today, Due in 7 Days, and Upcoming deadlines.
-- **Checklist Progress Bar:** Dynamic visual completion progress bar (`0%` to `100%`) for every application's action checklist.
-- **Custom Checklist Steps:** Pre-loaded with standard checklist templates (Resume update, SOP/Cover Letter, Transcripts, Recommendation letters, etc.) + custom step additions (supports pressing `Enter` to add).
-
-### 📊 Data Export
-- **Excel Export (`.xlsx`):** Export complete application records and checklist action steps into formatted Excel workbooks with dedicated sheets for **Applications** and **Steps**.
-
-### ⚙️ SQL Server Integration & Settings
-- **Native SQL Server Connectivity:** Connects directly to local or remote Microsoft SQL Server instances via parameterized ADO.NET and PowerShell runtime interop.
-- **Authentication Options:**
-  - **Windows Authentication:** Trusted connection using logged-in Windows user credentials.
-  - **SQL Server Authentication:** Username and password authentication.
-- **Local SQLEXPRESS Preset:** One-click configuration for standard `localhost\SQLEXPRESS` instances.
-- **Live Connection Testing:** Built-in connection verification with detailed diagnostic alerts.
+```
++-----------------------------------------------------------------------------------+
+|                        APPLICATION TRACKER DESKTOP SHELL                          |
++==================+================================================================+
+|  [Icon] Tracker  |  📊 SUMMARY CARDS (Total | Applied | Pending | Due Soon...)    |
+|                  |  ------------------------------------------------------------  |
+|  [F] Apps        |  🔍 SEARCH & FILTERS (Search Org, Role, Status, Type...)       |
+|  [E] Deadlines   |  ------------------------------------------------------------  |
+|  [S] Settings    |  📋 APPLICATIONS TABLE (Type | Org | Role | Link | Actions)   |
+|                  |  ------------------------------------------------------------  |
+|  (o) Connected   |  ✅ CHECKLIST PROGRESS BARS & ACTION STEPS                     |
++------------------+================================================================+
+```
 
 ---
 
-## 🛠️ Database Schema
+## 🌟 Comprehensive Feature Set
 
-The application connects to a database named `ApplicationTracker` with the following structure:
+### 1. 💼 All Applications Dashboard (`ApplicationsScreen`)
+- **Full Application Lifecycle Tracking:** Record and maintain complete details for every opportunity:
+  - Application Type (Job, Internship, MS Program, Scholarship, Fellowship, Other)
+  - Organization / University name & Position / Program title
+  - Application Deadline & Date Applied
+  - Application Status (*Planned, Applied, Under Review, Interview / Test, Offer, Accepted, Rejected, Waitlisted, Withdrawn*)
+  - Resume Version used & Other Documents submitted (SOP, Cover Letter, Portfolios)
+  - Specific Options chosen (Track, Sub-specialization, Location, Intake term)
+  - Direct Application Web Links & Referral/Contact Details
+  - Follow-up Dates & Outcome / Interview Feedback Notes
+- **Dynamic Responsive Summary Cards:**
+  - **Total Applications:** Overall count of tracked opportunities.
+  - **Applied:** Applications submitted.
+  - **Not Applied Yet:** Opportunities currently in progress or planned.
+  - **Due in 7 Days:** High-priority upcoming deadlines requiring immediate focus.
+  - **Deadline Passed:** Opportunities whose deadline date has passed without submission.
+  - **Offers / Accepted:** Success metrics and accepted offers.
+- **Adaptive Layout Engine:** Automatically reflows summary cards and search toolbars across window resizes (2 to 6 columns) to eliminate horizontal scrolling and layout overflows.
+- **Instant Search & Multi-Criteria Filtering:**
+  - Real-time text search across Organization, Role, Resume, Options, and Notes.
+  - Type & Status dropdown filter chips with instant reset button.
+- **Interactive Data Table:**
+  - Color-coded status chips.
+  - One-click **"Open Link"** web browser launch for application portals.
+  - Quick action buttons for Editing and Deleting applications.
 
-### 1. `dbo.Applications` Table
-| Column Name | Data Type | Description |
-| :--- | :--- | :--- |
-| `AppId` | `VARCHAR(50)` | Primary Key |
-| `AppType` | `VARCHAR(50)` | Job, Internship, MS Program, etc. |
-| `Organization` | `NVARCHAR(150)` | Company or University name |
-| `RoleProgram` | `NVARCHAR(150)` | Position or program title |
-| `Deadline` | `DATE` | Application deadline |
-| `DateApplied` | `DATE` | Submission date |
-| `Status` | `VARCHAR(50)` | Planned, Applied, Under Review, Interview, Offer, Rejected, etc. |
-| `ResumeUsed` | `NVARCHAR(100)` | Resume version or file reference |
-| `OtherDocs` | `NVARCHAR(MAX)` | Cover letter, SOP, transcripts, portfolio |
-| `OptionsChosen` | `NVARCHAR(200)` | Tracks, locations, intake choices |
-| `ApplicationLink` | `NVARCHAR(500)` | Application portal URL |
-| `Contact` | `NVARCHAR(150)` | Contact person, recruiter, or referral |
-| `FollowUpDate` | `DATE` | Scheduled follow-up date |
-| `Notes` | `NVARCHAR(MAX)` | Notes and interview feedback |
-| `CreatedAt` | `DATETIME2` | Record creation timestamp |
+### 2. ⏰ Deadlines & Action Steps Checklists (`DeadlinesScreen`)
+- **Categorized Timeline Buckets:**
+  1. **Still to Apply:** Active opportunities sorted by upcoming deadline.
+  2. **Deadline Passed, Not Applied:** Past opportunities needing status updates.
+  3. **Already Applied:** Submitted applications undergoing review/interview.
+- **Urgency Badges:** Visual badges highlighting time remaining (*DUE TODAY*, *In 3 days*, *Passed X days ago*).
+- **Checklist Progress Bar:** Visual linear progress indicator (`LinearProgressIndicator`) with live percentage score (e.g. `4/6 steps completed - 67%`).
+- **Interactive Checklist Management:**
+  - **Standard Checklist Template:** One-click insertion of default steps (*Update resume/CV*, *Cover letter/SOP*, *Transcripts*, *Recommendation letters*, *Fill application form*, *Final submit*).
+  - **Custom Step Addition:** Add custom steps directly to any application card (supports pressing **`Enter`** to submit).
+  - Quick check/uncheck status updates with instant database persistence.
 
-### 2. `dbo.ApplicationSteps` Table
-| Column Name | Data Type | Description |
-| :--- | :--- | :--- |
-| `StepId` | `INT` | Identity Primary Key |
-| `AppId` | `VARCHAR(50)` | Foreign Key -> `Applications.AppId` |
-| `StepText` | `NVARCHAR(200)` | Action step text |
-| `IsDone` | `BIT` | Checkbox status (0 = Pending, 1 = Done) |
+### 3. 📊 Data Exporting & Reporting
+- **Microsoft Excel (`.xlsx`) Export:** Generates formatted Excel workbooks containing two structured sheets:
+  - **Sheet 1 (`Applications`):** Full record of all application fields, dates, links, and remaining steps.
+  - **Sheet 2 (`Steps`):** Detailed breakdown of every checklist item across all applications.
 
-### 3. `dbo.vw_Deadlines` View
-View ordering applications by pending deadlines and completion status.
+### 4. ⚙️ SQL Server Settings (`SettingsScreen`)
+- **Direct ADO.NET Integration:** Communicates with SQL Server via lightweight parameterized PowerShell scripts, avoiding bulky external server proxies.
+- **Authentication Modes:**
+  - **Windows Authentication (Trusted Connection):** Uses current Windows credentials.
+  - **SQL Server Authentication:** Custom SQL username & password login.
+- **One-Click Local SQLEXPRESS Preset:** Automatically fills `localhost\SQLEXPRESS` and defaults to Windows Authentication.
+- **Diagnostic Connection Tester:** Validates server connectivity and returns human-readable diagnostic messages.
 
 ---
 
-## 🚀 Getting Started
+## 🏗️ System Architecture & Data Flow
+
+```mermaid
+graph TD
+    A[Flutter Main Shell UI] -->|User Actions| B[TrackerProvider]
+    B -->|State Management| C[DatabaseService]
+    C -->|Executes .ps1 Scripts| D[Windows PowerShell Runtime]
+    D -->|ADO.NET System.Data.SqlClient| E[Microsoft SQL Server]
+    E -->|Database Table / Views| D
+    D -->|UTF-8 JSON Output| C
+    C -->|Parses Models| B
+    B -->|NotifyListeners| A
+```
+
+---
+
+## 🗄️ SQL Server Setup & Initialization Script
+
+To set up the database in **SQL Server Management Studio (SSMS)** or via **Azure Data Studio / sqlcmd**, run the script below:
+
+```sql
+-- 1. Create Database
+IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'ApplicationTracker')
+BEGIN
+    CREATE DATABASE ApplicationTracker;
+END
+GO
+
+USE ApplicationTracker;
+GO
+
+-- 2. Create Applications Table
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.Applications') AND type in (N'U'))
+BEGIN
+    CREATE TABLE dbo.Applications (
+        AppId VARCHAR(50) NOT NULL PRIMARY KEY,
+        AppType NVARCHAR(50) NOT NULL,
+        Organization NVARCHAR(150) NOT NULL,
+        RoleProgram NVARCHAR(150) NULL,
+        Deadline DATE NULL,
+        DateApplied DATE NULL,
+        Status NVARCHAR(50) NOT NULL DEFAULT 'Planned',
+        ResumeUsed NVARCHAR(100) NULL,
+        OtherDocs NVARCHAR(MAX) NULL,
+        OptionsChosen NVARCHAR(200) NULL,
+        ApplicationLink NVARCHAR(500) NULL,
+        Contact NVARCHAR(150) NULL,
+        FollowUpDate DATE NULL,
+        Notes NVARCHAR(MAX) NULL,
+        CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME()
+    );
+END
+GO
+
+-- 3. Create ApplicationSteps Table
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'dbo.ApplicationSteps') AND type in (N'U'))
+BEGIN
+    CREATE TABLE dbo.ApplicationSteps (
+        StepId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        AppId VARCHAR(50) NOT NULL,
+        StepText NVARCHAR(200) NOT NULL,
+        IsDone BIT NOT NULL DEFAULT 0,
+        CONSTRAINT FK_ApplicationSteps_Applications FOREIGN KEY (AppId) 
+            REFERENCES dbo.Applications(AppId) ON DELETE CASCADE
+    );
+END
+GO
+
+-- 4. Create Deadlines View
+IF EXISTS (SELECT * FROM sys.views WHERE object_id = OBJECT_ID(N'dbo.vw_Deadlines'))
+    DROP VIEW dbo.vw_Deadlines;
+GO
+
+CREATE VIEW dbo.vw_Deadlines AS
+SELECT 
+    a.AppId,
+    a.AppType,
+    a.Organization,
+    a.RoleProgram,
+    a.Deadline,
+    a.DateApplied,
+    a.Status AS AppliedState,
+    CASE 
+        WHEN a.DateApplied IS NOT NULL THEN 1
+        WHEN a.Status IN ('Applied', 'Under Review', 'Interview / Test', 'Offer', 'Accepted', 'Rejected', 'Waitlisted') THEN 1
+        ELSE 0
+    END AS IsApplied
+FROM dbo.Applications a;
+GO
+```
+
+---
+
+## 📁 Project Directory Structure
+
+```
+application_tracker/
+├── lib/
+│   ├── db/
+│   │   └── database_service.dart       # SQL Server ADO.NET / PowerShell communication layer
+│   ├── models/
+│   │   ├── app_settings.dart          # Connection settings & connection string generator
+│   │   ├── application.dart           # Application model & status constants
+│   │   ├── application_step.dart      # Checklist action step model
+│   │   └── deadline_view.dart         # Computed deadline view model
+│   ├── providers/
+│   │   └── tracker_provider.dart      # Provider state management & Excel exporter
+│   ├── screens/
+│   │   ├── application_form_dialog.dart# Form dialog to add/edit applications
+│   │   ├── applications_screen.dart   # Main applications dashboard table & summary metrics
+│   │   ├── deadlines_screen.dart      # Action checklist, progress bars, & deadlines view
+│   │   ├── main_shell.dart            # Main Shell layout with NavigationRail sidebar
+│   │   └── settings_screen.dart       # SQL Server connection configuration screen
+│   └── main.dart                      # Flutter app entry point & desktop window setup
+├── pubspec.yaml                       # Package dependencies (provider, excel, file_picker, etc.)
+└── README.md                          # Project documentation
+```
+
+---
+
+## ⚡ Setup & Execution Guide
 
 ### Prerequisites
-1. **Flutter SDK:** Flutter 3.x installed and configured for Windows desktop (`flutter config --enable-windows-desktop`).
-2. **Microsoft SQL Server:** SQL Server Express (`SQLEXPRESS`) or standard SQL Server running locally.
-3. **Windows Developer Mode:** Enabled in Windows Settings (**Settings > Privacy & Security > For developers**).
+- **Operating System:** Windows 10 / 11 (x64)
+- **Flutter SDK:** Flutter 3.x with Windows desktop support (`flutter config --enable-windows-desktop`)
+- **SQL Server:** Microsoft SQL Server / SQL Server Express (`SQLEXPRESS`)
+- **Developer Mode:** Enabled under Windows Settings -> **Privacy & Security > For developers**.
 
-### Installation & Run
-1. Clone the repository:
+### Step-by-Step Instructions
+
+1. **Clone the Repository:**
    ```powershell
    git clone https://github.com/your-username/application_tracker.git
    cd application_tracker
    ```
 
-2. Get dependencies:
+2. **Install Flutter Packages:**
    ```powershell
    flutter pub get
    ```
 
-3. Run the application:
+3. **Run the Application on Windows:**
    ```powershell
    flutter run -d windows
    ```
 
-4. **Configure Database Connection:**
-   - On first launch, navigate to **Settings**.
-   - If using SQL Server Express, click **Use Local SQLEXPRESS** (`localhost\SQLEXPRESS`).
-   - Click **Test Connection** and then **Save Settings**.
+4. **Connect Database:**
+   - On initial launch, if database connection fails, the app automatically navigates to **Settings**.
+   - Click **Use Local SQLEXPRESS** (populates `localhost\SQLEXPRESS`).
+   - Click **Test Connection** -> **Save Settings**.
 
 ---
 
-## 🎨 Tech Stack & Architecture
+## 🔧 Troubleshooting Common Build & Connection Issues
 
-- **Framework:** [Flutter](https://flutter.dev/) (Material 3 Desktop)
-- **State Management:** [Provider](https://pub.dev/packages/provider)
-- **Database Engine:** Microsoft SQL Server (ADO.NET / PowerShell interop wrapper)
-- **Excel Generation:** [excel](https://pub.dev/packages/excel) package
-- **File & Link Operations:** [file_picker](https://pub.dev/packages/file_picker), [url_launcher](https://pub.dev/packages/url_launcher), [window_manager](https://pub.dev/packages/window_manager)
+### 1. `PathExistsException: Cannot create link... (OS Error: errno = 183)`
+- **Cause:** Stale symlinks left over in `windows\flutter\ephemeral\.plugin_symlinks\` from interrupted builds.
+- **Fix:** Run the clean command in PowerShell:
+  ```powershell
+  flutter clean
+  Remove-Item -Recurse -Force windows\flutter\ephemeral
+  flutter pub get
+  flutter run -d windows
+  ```
+
+### 2. `Could not connect to SQL Server database "ApplicationTracker" on server "localhost"`
+- **Cause:** SQL Server Express instance name is `localhost\SQLEXPRESS` (or `.\SQLEXPRESS`), whereas `localhost` looks for a non-existent default instance (`MSSQLSERVER`).
+- **Fix:** In **Settings**, change Server Name to `localhost\SQLEXPRESS`.
+
+### 3. `A RenderFlex overflowed by X pixels`
+- **Fix:** All screen layouts (`ApplicationsScreen`, `DeadlinesScreen`, `SettingsScreen`) use responsive `Wrap`, `ConstrainedBox`, and `Expanded` boundaries so overflow errors do not occur.
+
+---
+
+## ⌨️ Keyboard Shortcuts & UX Conveniences
+
+- **`Enter` Key in Step Input:** Type a custom step in the checklist field and press `Enter` to submit immediately.
+- **Filter Reset Button:** Click **Reset Filters** in `ApplicationsScreen` to clear search text and reset type/status dropdowns.
+- **Sidebar Status Dot:** Live green/red indicator in the Navigation Rail showing database connection status.
+
+---
+
+## 📜 License
+
+This project is open-source and available under the [MIT License](LICENSE).
