@@ -1,0 +1,27 @@
+name: application_tracker
+description: "Application Tracker - Personal desktop app for job, internship, MS program, scholarship and fellowship applications."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  window_manager: ^0.4.3
+  path_provider: ^2.1.5
+  excel: ^4.0.6
+  file_picker: ^8.1.6
+  url_launcher: ^6.3.1
+  provider: ^6.1.2
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
